@@ -31,6 +31,8 @@ app.get("/", (req, res) => {
   res.json({ message: "AIMS Academy API is running" });
 });
 
+// your existing "Route not found" handler stays below
+
 app.use('/api/auth/login', rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false }));
 app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'AIMS Academy API' }));
 app.use('/api/auth', authRoutes);
