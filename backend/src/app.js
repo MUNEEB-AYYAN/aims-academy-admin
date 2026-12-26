@@ -16,10 +16,21 @@ import { notFound, errorHandler } from './middleware/errors.js';
 
 const app = express();
 app.use(helmet());
-app.use(cors({ origin: process.env.CLIENT_ORIGIN?.split(',') || 'http://localhost:5173', credentials: false }));
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "https://aims-academy-admin.vercel.app"
+  ],
+  credentials: true
+}));
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 if (process.env.NODE_ENV !== 'production') app.use(morgan('dev'));
+
+app.get("/", (req, res) => {
+  res.json({ message: "AIMS Academy API is running" });
+});
+
 app.use('/api/auth/login', rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false }));
 app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'AIMS Academy API' }));
 app.use('/api/auth', authRoutes);
